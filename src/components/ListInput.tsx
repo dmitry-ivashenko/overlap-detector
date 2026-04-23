@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, type DragEvent } from "react";
+import { splitByDelimiter } from "../utils/format";
 
 interface ListInputProps {
   label: string;
@@ -16,14 +17,42 @@ export function ListInput({
   count,
 }: ListInputProps) {
   const [delimiter, setDelimiter] = useState(",");
+  const [dragOver, setDragOver] = useState(false);
 
   const handleSplit = () => {
-    if (!delimiter) return;
-    onChange(value.split(delimiter).map((s) => s.trim()).join("\n"));
+    onChange(splitByDelimiter(value, delimiter));
+  };
+
+  const handleDragOver = (e: DragEvent) => {
+    e.preventDefault();
+    setDragOver(true);
+  };
+
+  const handleDragLeave = () => {
+    setDragOver(false);
+  };
+
+  const handleDrop = (e: DragEvent) => {
+    e.preventDefault();
+    setDragOver(false);
+    const file = e.dataTransfer.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        onChange(reader.result);
+      }
+    };
+    reader.readAsText(file);
   };
 
   return (
-    <div className="list-input">
+    <div
+      className={`list-input${dragOver ? " drag-over" : ""}`}
+      onDragOver={handleDragOver}
+      onDragLeave={handleDragLeave}
+      onDrop={handleDrop}
+    >
       <div className="list-input-header">
         <label>{label}</label>
         <span className="count">{count} items</span>

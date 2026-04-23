@@ -1,7 +1,7 @@
-import type { CompareStats } from "../utils/compare";
+import type { MultiCompareStats } from "../utils/compare";
 
 interface StatisticsProps {
-  stats: CompareStats;
+  stats: MultiCompareStats;
 }
 
 export function Statistics({ stats }: StatisticsProps) {
@@ -9,58 +9,35 @@ export function Statistics({ stats }: StatisticsProps) {
     <div className="statistics">
       <h3>Statistics</h3>
       <div className="stats-grid">
-        <div className="stat-group">
-          <h4>List A</h4>
-          <div className="stat-row">
-            <span>Total:</span>
-            <strong>{stats.totalA}</strong>
+        {stats.lists.map((ls, i) => (
+          <div className="stat-group" key={i}>
+            <h4>List {ls.label}</h4>
+            <div className="stat-row">
+              <span>Total:</span>
+              <strong>{ls.total}</strong>
+            </div>
+            <div className="stat-row">
+              <span>Unique:</span>
+              <strong>{ls.unique}</strong>
+            </div>
+            <div className="stat-row">
+              <span>Duplicates:</span>
+              <strong>{ls.duplicates}</strong>
+            </div>
           </div>
-          <div className="stat-row">
-            <span>Unique:</span>
-            <strong>{stats.uniqueA}</strong>
-          </div>
-          <div className="stat-row">
-            <span>Duplicates:</span>
-            <strong>{stats.duplicatesA}</strong>
-          </div>
-        </div>
-        <div className="stat-group">
-          <h4>List B</h4>
-          <div className="stat-row">
-            <span>Total:</span>
-            <strong>{stats.totalB}</strong>
-          </div>
-          <div className="stat-row">
-            <span>Unique:</span>
-            <strong>{stats.uniqueB}</strong>
-          </div>
-          <div className="stat-row">
-            <span>Duplicates:</span>
-            <strong>{stats.duplicatesB}</strong>
-          </div>
-        </div>
+        ))}
         <div className="stat-group">
           <h4>Overlap</h4>
           <div className="stat-row">
             <span>Intersection:</span>
             <strong>{stats.intersectionSize}</strong>
           </div>
-          <div className="stat-row">
-            <span>Only in A:</span>
-            <strong>{stats.onlyASize}</strong>
-          </div>
-          <div className="stat-row">
-            <span>Only in B:</span>
-            <strong>{stats.onlyBSize}</strong>
-          </div>
-          <div className="stat-row">
-            <span>% of A:</span>
-            <strong>{stats.overlapPercentA.toFixed(1)}%</strong>
-          </div>
-          <div className="stat-row">
-            <span>% of B:</span>
-            <strong>{stats.overlapPercentB.toFixed(1)}%</strong>
-          </div>
+          {stats.overlapPercents.map((pct, i) => (
+            <div className="stat-row" key={i}>
+              <span>% of {stats.lists[i].label}:</span>
+              <strong>{pct.toFixed(1)}%</strong>
+            </div>
+          ))}
         </div>
       </div>
     </div>
