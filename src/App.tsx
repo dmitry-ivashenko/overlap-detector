@@ -117,7 +117,7 @@ export default function App() {
 
       <div className="inputs-multi">
         {lists.map((entry, i) => (
-          <div key={entry.id} className="input-col">
+          <div key={entry.id} className="input-col" style={{ "--list-color": COLORS[i % COLORS.length] } as React.CSSProperties}>
             <ListInput
               label={`List ${entry.label}`}
               value={entry.value}
@@ -154,24 +154,6 @@ export default function App() {
 
       {hasInput && (
         <>
-          <Statistics stats={result.stats} />
-          {lists.length === 2 && (
-            <VennDiagram
-              onlyA={result.onlyIn[0].length}
-              onlyB={result.onlyIn[1].length}
-              intersection={result.stats.intersectionSize}
-            />
-          )}
-          {lists.length === 3 && (
-            <VennDiagram
-              onlyA={result.onlyIn[0].length}
-              onlyB={result.onlyIn[1].length}
-              onlyC={result.onlyIn[2].length}
-              intersection={result.stats.intersectionSize}
-            />
-          )}
-          <ExportButtons result={result} lists={lists} />
-
           <div className="results-multi">
             <ResultSection
               title={`Intersection (all ${lists.length})`}
@@ -191,6 +173,23 @@ export default function App() {
               />
             ))}
           </div>
+          <ExportButtons result={result} lists={lists} />
+          {lists.length === 2 && (
+            <VennDiagram
+              onlyA={result.onlyIn[0].length}
+              onlyB={result.onlyIn[1].length}
+              intersection={result.stats.intersectionSize}
+            />
+          )}
+          {lists.length === 3 && (
+            <VennDiagram
+              onlyA={result.onlyIn[0].length}
+              onlyB={result.onlyIn[1].length}
+              onlyC={result.onlyIn[2].length}
+              intersection={result.stats.intersectionSize}
+            />
+          )}
+          <Statistics stats={result.stats} />
         </>
       )}
     </div>
