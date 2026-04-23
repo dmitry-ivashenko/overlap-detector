@@ -28,9 +28,9 @@ export default function App() {
   return (
     <div className="app">
       <header>
-        <h1>Overlap Detector</h1>
+        <h1>Overlap Detector — Compare Two Lists Online</h1>
         <p className="subtitle">
-          Compare two lists and find intersections, differences, and stats
+          Paste any two lists to instantly find intersections, unique items, and detailed statistics
         </p>
       </header>
 
